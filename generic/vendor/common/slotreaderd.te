@@ -1,0 +1,21 @@
+# SPDX-FileCopyrightText: The halogenOS Project
+# SPDX-License-Identifier: Apache-2.0
+
+# Let slotreaderd open, and updaterd read, the device-specific A/B partitions
+# that update_engine updates, so unchanged images of the running slot are
+# not downloaded again.
+allow slotreaderd {
+	vendor_custom_ab_block_device
+	vendor_xbl_block_device
+	vendor_uefi_block_device
+	vendor_ssd_block_device
+	vendor_modem_block_device
+}:blk_file { getattr open read };
+
+allow updaterd {
+	vendor_custom_ab_block_device
+	vendor_xbl_block_device
+	vendor_uefi_block_device
+	vendor_ssd_block_device
+	vendor_modem_block_device
+}:blk_file read;
